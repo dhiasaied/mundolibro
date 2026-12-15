@@ -1,173 +1,165 @@
-# MundoLibro - Application de Librairie en Ligne
+# MundoLibro
 
-Une application Flutter complète de librairie en ligne avec une interface moderne, intuitive et responsive.
+> A French-language online bookstore experience built with Flutter.
 
-## 🚀 Fonctionnalités
+## Overview
 
-### Interfaces principales
-- **Splash Screen** : Logo et animation au démarrage
-- **Accueil** : Livres en vedette, meilleures ventes, promotions, carrousel interactif
-- **Catalogue/Catégories** : Affichage des livres avec filtres (auteur, genre, prix, nouveautés)
-- **Recherche avancée** : Suggestions et filtres dynamiques
-- **Fiche produit** : Couverture, résumé, prix, avis simulés, bouton "Ajouter au panier"
-- **Panier** : Gestion locale des articles, calcul automatique du total
-- **Paiement simulé** : Choix du mode de paiement et récapitulatif (sans transaction réelle)
-- **Profil utilisateur** : Informations personnelles et historique sauvegardés en local
-- **Notifications locales** : Rappels d'offres, commandes et nouveautés
-- **Support/Aide** : FAQ et tutoriels intégrés
-- **Bibliothèque personnelle** : Livres achetés (stockés localement)
-- **Commentaires & avis** : Ajout/lecture d'avis depuis les données locales
-- **Favoris/Liste de souhaits** : Sauvegarde locale pour consultation future
-- **Paramètres** : Thème clair/sombre, langue, notifications
-- **Historique d'activité** : Suivi des interactions locales
+MundoLibro is a Flutter bookstore application with a French interface. Readers explore a catalogue, consult details and reviews, save favourites and complete a simulated purchase.
 
-### Particularités techniques
-- **Widgets réutilisables** et animations fluides pour un rendu professionnel
-- **Gestion entièrement locale** (aucune base de données distante)
-- **Maintenable et extensible** si une base de données ou API devait être ajoutée ultérieurement
-- **Charte graphique unifiée** (couleurs, typographie, icônes, mise en page)
+All data is local: books come from a bundled JSON file, and no remote back end or real payment service is connected.
 
-## 📱 Captures d'écran
+## Project Objectives
 
-L'application propose une interface moderne avec :
-- Design Material 3
-- Thème clair et sombre
-- Animations fluides
-- Interface responsive
-- Navigation intuitive
+- Recreate the complete journey of an online bookstore.
+- Make books easy to find through search, filters and sorting.
+- Offer a comfortable reading-inspired interface in light and dark themes.
+- Keep the project runnable without any external service.
 
-## 🛠️ Installation
+## Features
 
-### Prérequis
-- Flutter SDK (version 3.6.1 ou supérieure)
-- Dart SDK
-- Android Studio / VS Code
-- Émulateur Android ou appareil physique
+### Catalogue
 
-### Étapes d'installation
+- Book catalogue with filters and sorting
+- Search
+- Book details with reviews
 
-1. **Cloner le projet**
-   ```bash
-   git clone <repository-url>
-   cd mundolibro
-   ```
+### Personal Space
 
-2. **Installer les dépendances**
-   ```bash
-   flutter pub get
-   ```
+- Favourites
+- Personal library
+- Profile
+- Notifications
 
-3. **Lancer l'application**
-   ```bash
-   flutter run
-   ```
+### Purchase
 
-## 📦 Dépendances principales
+- Cart saved on the device
+- Simulated checkout
 
-- **provider** : Gestion d'état
-- **shared_preferences** : Stockage local
-- **flutter_staggered_animations** : Animations
-- **carousel_slider** : Carrousel d'images
-- **shimmer** : Effet de chargement
-- **cached_network_image** : Cache d'images
-- **intl** : Internationalisation
-- **uuid** : Génération d'identifiants uniques
+### Appearance
 
-## 🏗️ Architecture
+- Light and dark themes
 
-### Structure du projet
-```
-lib/
-├── models/           # Modèles de données
-├── services/         # Services de données
-├── providers/        # Gestion d'état
-├── screens/          # Écrans de l'application
-├── widgets/          # Widgets réutilisables
-├── utils/            # Utilitaires (thème, etc.)
-└── main.dart         # Point d'entrée
-```
+## Technologies Used
 
-### Modèles de données
-- **Book** : Informations sur les livres
-- **User** : Profil utilisateur
-- **CartItem** : Articles du panier
-- **Order** : Commandes
-- **Review** : Avis et commentaires
-- **AppNotification** : Notifications
+| Technology | Usage |
+|---|---|
+| Flutter | Cross-platform UI framework (Material Design) |
+| Dart `^3.6.1` | Programming language |
+| provider | State management |
+| shared_preferences | Saved user, cart and notifications |
+| carousel_slider | Highlighted book carousel |
+| flutter_staggered_animations | Progressive list animations |
+| cached_network_image | Cached remote images |
+| intl and flutter_localizations | French formatting and localisation |
 
-### Services
-- **BookService** : Gestion des livres (données simulées)
-- **UserService** : Gestion des utilisateurs
-- **CartService** : Gestion du panier
-- **NotificationService** : Gestion des notifications
+`shimmer` and `uuid` are also declared in `pubspec.yaml` but are not imported by the current code.
 
-## 🎨 Thème et Design
+## UI/UX Design
 
-L'application utilise une charte graphique unifiée :
-- **Couleurs principales** : Vert (#2E7D32) et Orange (#FF9800)
-- **Typographie** : Material Design 3
-- **Animations** : Flutter Staggered Animations
-- **Icônes** : Material Icons et Cupertino Icons
+The interface pairs fresh green tones with an orange accent `#FF9800`. Book covers lead the layout, supported by a carousel, staggered animations and consistent cards. Both light and dark themes are provided.
 
-## 🔧 Fonctionnalités techniques
+## Project Architecture
 
-### Gestion d'état
-- Utilisation de Provider pour la gestion d'état globale
-- Services séparés pour chaque domaine métier
-- Persistance locale avec SharedPreferences
+The application loads `assets/data/books.json` through a local data layer and shares state through providers. Screens focus on presentation, while the cart, the user and notifications are saved with `shared_preferences`. Further technical notes are available in [DEVELOPMENT.md](DEVELOPMENT.md).
 
-### Navigation
-- Navigation par onglets avec BottomNavigationBar
-- Navigation par pile avec Navigator
-- Transitions fluides entre écrans
+## Installation
 
-### Données simulées
-- 10 livres de démonstration avec données complètes
-- Utilisateur par défaut configuré
-- Notifications d'exemple
-- Avis et commentaires simulés
+### Prerequisites
 
-## 🚀 Déploiement
+- [Flutter SDK](https://docs.flutter.dev/get-started/install) with Dart `^3.6.1`
+- Android Studio, Xcode or Chrome, depending on the target platform
+- Git
 
-### Android
+### Setup
+
 ```bash
-flutter build apk --release
+git clone https://github.com/dhiasaied/mundolibro.git
+cd mundolibro/mundolibro
+flutter pub get
 ```
 
-### iOS
+## Getting Started
+
+List the available devices, then launch the app:
+
 ```bash
-flutter build ios --release
+flutter devices
+flutter run
 ```
 
-### Web
+Run it in the browser:
+
 ```bash
-flutter build web --release
+flutter run -d chrome
 ```
 
-## 📝 Notes de développement
+Create release builds:
 
-- L'application est entièrement fonctionnelle en mode local
-- Aucune connexion réseau requise pour les fonctionnalités de base
-- Facilement extensible pour ajouter une API backend
-- Code bien structuré et commenté
-- Respect des bonnes pratiques Flutter
+```bash
+flutter build apk --release   # Android
+flutter build web --release   # Web
+```
 
-## 🤝 Contribution
+Check the code with the static analyzer:
 
-1. Fork le projet
-2. Créer une branche feature (`git checkout -b feature/AmazingFeature`)
-3. Commit les changements (`git commit -m 'Add some AmazingFeature'`)
-4. Push vers la branche (`git push origin feature/AmazingFeature`)
-5. Ouvrir une Pull Request
+```bash
+flutter analyze
+```
 
-## 📄 Licence
+## Project Structure
 
-Ce projet est sous licence MIT. Voir le fichier `LICENSE` pour plus de détails.
+```text
+mundolibro/
+├── assets/data/books.json                          # Book catalogue
+├── assets/books/                                   # Book covers
+├── lib/                                            # Application source code
+├── test/                                           # Application and widget tests
+├── android/, ios/, web/, windows/, macos/, linux/  # Platform projects
+├── DEVELOPMENT.md                                  # Development notes
+└── pubspec.yaml                                    # Dependencies and assets
+```
 
-## 👨‍💻 Auteur
+## Configuration
 
-Développé avec ❤️ en Flutter
+No API key or environment variable is required. The catalogue is edited in `assets/data/books.json`, with covers in `assets/books/`.
 
----
+## Screenshots & Preview
 
-**MundoLibro** - Votre librairie en ligne moderne et intuitive !
+Screenshots have not been added to this repository yet. To preview the project, run it locally as described in [Getting Started](#getting-started).
+
+## Video Presentation
+
+No video presentation is currently available for this project.
+
+## Performance & Optimization
+
+- The catalogue and its covers are bundled with the application.
+- Remote images are cached.
+- The cart is restored locally without a network request.
+
+## Responsive Design
+
+Flexible Flutter layouts adapt the catalogue and detail screens to the available space across mobile, web and desktop targets.
+
+## Security
+
+Sign-in and checkout are simulated, and no payment detail is transmitted. Local data is stored with `shared_preferences`, which is not encrypted; real accounts would require a secure back end.
+
+## Future Improvements
+
+- Connect the catalogue and orders to a back end.
+- Add real authentication and online payment.
+- Synchronise favourites and the library between devices.
+- Offer the interface in additional languages.
+
+## Author
+
+**Dhia Eddine Saied** - Full Stack Developer and UI/UX Designer
+
+- GitHub: [@dhiasaied](https://github.com/dhiasaied)
+- LinkedIn: [saied-dhia](https://www.linkedin.com/in/saied-dhia/)
+- TikTok: [@devdhia](https://www.tiktok.com/@devdhia)
+
+## License
+
+© Dhia Eddine Saied — All Rights Reserved.
